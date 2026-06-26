@@ -384,7 +384,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         p = self.path.split("?")[0]
         if p in ("/v1/models", "/v1/models/"):
-            self._json(200, {"data": [{"id": "mimo-auto", "object": "model"}]})
+            models = [
+                {"id": "mimo-auto", "object": "model", "created": 1700000000, "owned_by": "xiaomi"},
+            ]
+            self._json(200, {"object": "list", "data": models})
+        elif p.startswith("/v1/models/"):
+            model_id = p.split("/")[-1]
+            if model_id == "mimo-auto":
+                self._json(200, {"id": "mimo-auto", "object": "model", "created": 1700000000, "owned_by": "xiaomi"})
+            else:
+                self._err(404, f"model not found: {model_id}")
         else:
             self._err(404, "not found")
 
