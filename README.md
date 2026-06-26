@@ -1,5 +1,7 @@
 # MiMo API Proxy
 
+mimocode free模型代理给claude code及其他agent使用
+
 Anthropic Messages API ↔ MiMo free API 双向代理服务器，支持完整的工具调用（Tool Use）格式转换。
 
 ## 功能特性
